@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 
@@ -54,6 +53,7 @@ def convert_file(ffmpeg_bin: str, src: Path, dst: Path, overwrite: bool) -> tupl
         return True, f"Skipped (exists): {dst}"
 
     # -q:a 0 requests highest VBR quality with libmp3lame.
+    # Place this after -map_metadata so title always matches output filename.
     command = [
         ffmpeg_bin,
         "-y" if overwrite else "-n",
@@ -66,6 +66,8 @@ def convert_file(ffmpeg_bin: str, src: Path, dst: Path, overwrite: bool) -> tupl
         "0",
         "-map_metadata",
         "0",
+        "-metadata",
+        f"title={dst.stem}",
         str(dst),
     ]
 

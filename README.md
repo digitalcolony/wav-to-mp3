@@ -31,6 +31,7 @@ This will:
 - Read WAV files from `wav/`
 - Write MP3 files into `mp3/`
 - Use high-quality LAME VBR settings (`-q:a 0`)
+- Set MP3 ID3 title to the output filename (without `.mp3`)
 
 ## Optional Flags
 
