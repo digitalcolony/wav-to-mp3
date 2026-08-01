@@ -32,6 +32,33 @@ This will:
 - Write MP3 files into `mp3/`
 - Use high-quality LAME VBR settings (`-q:a 0`)
 - Set MP3 ID3 title to the output filename (without `.mp3`)
+- Apply default ID3 values from `id3_defaults.json` when fields are non-blank
+
+## ID3 Defaults Settings
+
+The file `id3_defaults.json` lets you set default ID3 values for common fields.
+
+- Blank values are ignored and not written.
+- `title` is intentionally not part of this file because title is always set from the output filename.
+- Use either `comment` or `comments`; both map to the MP3 comment field.
+- MP3s are written with ID3v2.3 (and ID3v1 enabled) for better Windows Explorer tag compatibility.
+
+Example:
+
+```json
+{
+	"artist": "",
+	"album": "",
+	"album_artist": "",
+	"genre": "",
+	"date": "",
+	"track": "",
+	"disc": "",
+	"comment": "",
+	"composer": "",
+	"publisher": ""
+}
+```
 
 ## Optional Flags
 
@@ -39,6 +66,7 @@ This will:
 - `--overwrite` Overwrite existing MP3 files in `mp3/`
 - `--input-dir <path>` Use a custom input folder
 - `--output-dir <path>` Use a custom output folder
+- `--settings-file <path>` Use a custom ID3 defaults JSON file
 
 Examples:
 
